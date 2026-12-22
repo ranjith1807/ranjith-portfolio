@@ -95,8 +95,8 @@ export const projects = [
     ],
     stack: ['MongoDB', 'Express.js', 'Node.js', 'React.js', 'Redux Toolkit', 'Tailwind CSS', 'JWT', 'PayPal SDK'],
     // Replace with the exact repository & live deployment URLs when ready
-    githubUrl: 'https://github.com/ranjith1807',
-    liveUrl: '',
+    githubUrl: 'https://github.com/ranjith1807/TechShop',
+    liveUrl: 'https://tech-shop-bay.vercel.app/',
     hasPlaceholderLinks: true,
     accent: 'blue',
   },
@@ -118,9 +118,8 @@ export const projects = [
       'Non-blocking asynchronous CSV parsing and serialization pipeline for bulk transaction import and export.',
     ],
     stack: ['React.js', 'Firebase', 'Ant Design', 'Google Auth', 'Protected Routing', 'CSV Async Processing'],
-    // Replace with the exact repository & live deployment URLs when ready
-    githubUrl: 'https://github.com/ranjith1807',
-    liveUrl: '',
+    githubUrl: 'https://github.com/ranjith1807/Personal-finance-tracker',
+    liveUrl: 'https://personal-finance-tracker-zeta-amber.vercel.app/',
     hasPlaceholderLinks: true,
     accent: 'emerald',
   },

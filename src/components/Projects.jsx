@@ -164,13 +164,13 @@ export default function Projects({ onSelectProject }) {
             ))}
           </div>
 
-          <p className="note-hint">
+          {/* <p className="note-hint">
             <Info size={14} />
             <span>
               Tip: Add your exact repo and live deployment URLs for each project inside{' '}
               <code>src/data/portfolioData.js</code> to enable direct Live Demo buttons.
             </span>
-          </p>
+          </p> */}
         </div>
       </div>
     </section>
