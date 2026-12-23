@@ -10,7 +10,7 @@ export default function Experience() {
       <div className="container">
         <div ref={ref} className={`reveal ${isVisible ? 'is-visible' : ''}`}>
           <div className="section-header">
-            <span className="section-eyebrow">02 / Experience</span>
+            <span className="section-eyebrow">Experience</span>
             <h2 className="section-title">Professional Experience</h2>
             <p className="section-desc">
               Hands-on internship experience shipping responsive React.js apps, high-concurrency Node.js APIs, and large-scale ETL data pipelines.

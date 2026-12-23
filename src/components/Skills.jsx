@@ -28,7 +28,7 @@ export default function Skills() {
       <div className="container">
         <div ref={ref} className={`reveal ${isVisible ? 'is-visible' : ''}`}>
           <div className="section-header">
-            <span className="section-eyebrow">04 / Technical Skills</span>
+            <span className="section-eyebrow">Technical Skills</span>
             <h2 className="section-title">Stack &amp; Capabilities</h2>
             <p className="section-desc">
               Spanning modern React.js frontends, Node.js/Express APIs, relational and NoSQL databases, cloud tooling, and Generative AI integrations.

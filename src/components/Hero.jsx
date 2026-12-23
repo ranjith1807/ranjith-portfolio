@@ -83,7 +83,7 @@ export default function Hero({ onOpenResume }) {
 
           <pre className="terminal-body">
             <code>
-              <span className="tok-comment">{'// Full Stack & Gen AI Engineer Profile\n'}</span>
+              <span className="tok-comment">{'Full Stack & Gen AI Engineer Profile\n'}</span>
               <span className="tok-kw">export const</span> developer = {'{\n'}
               {'  '}<span className="tok-key">name</span>: <span className="tok-str">&apos;Ranjith V&apos;</span>,{'\n'}
               {'  '}<span className="tok-key">location</span>: <span className="tok-str">&apos;Coimbatore, Tamil Nadu&apos;</span>,{'\n'}

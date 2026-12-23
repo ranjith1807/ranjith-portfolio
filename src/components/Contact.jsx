@@ -60,7 +60,7 @@ export default function Contact() {
       <div className="container">
         <div ref={ref} className={`reveal ${isVisible ? 'is-visible' : ''}`}>
           <div className="section-header">
-            <span className="section-eyebrow">06 / Contact</span>
+            <span className="section-eyebrow">Contact</span>
             <h2 className="section-title">Let&apos;s build something together</h2>
             <p className="section-desc">
               Open to Full Stack Developer, React.js, Node.js, and Generative AI engineering opportunities. Feel free to reach out directly.

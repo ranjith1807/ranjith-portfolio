@@ -23,7 +23,7 @@ export default function MetricsAndAbout() {
         <div className="container">
           <div ref={ref} className={`reveal ${isVisible ? 'is-visible' : ''}`}>
             <div className="section-header">
-              <span className="section-eyebrow">01 / Summary</span>
+              <span className="section-eyebrow">Summary</span>
               <h2 className="section-title">Engineering reliable full-stack systems</h2>
             </div>
 

@@ -10,7 +10,7 @@ export default function Background() {
       <div className="container">
         <div ref={ref} className={`reveal ${isVisible ? 'is-visible' : ''}`}>
           <div className="section-header">
-            <span className="section-eyebrow">05 / Background</span>
+            <span className="section-eyebrow">Background</span>
             <h2 className="section-title">Education &amp; Certifications</h2>
             <p className="section-desc">
               Strong Computer Science foundation paired with continuous learning in Generative AI, cloud infrastructure, and Linux systems.

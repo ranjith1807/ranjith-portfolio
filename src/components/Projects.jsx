@@ -102,7 +102,7 @@ export default function Projects({ onSelectProject }) {
       <div className="container">
         <div ref={ref} className={`reveal ${isVisible ? 'is-visible' : ''}`}>
           <div className="section-header">
-            <span className="section-eyebrow">03 / Projects</span>
+            <span className="section-eyebrow">Projects</span>
             <h2 className="section-title">Featured Projects</h2>
             <p className="section-desc">
               Full-stack web applications showcasing end-to-end authentication, state management, payment integration, real-time dashboards, and asynchronous data processing.
@@ -163,14 +163,6 @@ export default function Projects({ onSelectProject }) {
               </article>
             ))}
           </div>
-
-          {/* <p className="note-hint">
-            <Info size={14} />
-            <span>
-              Tip: Add your exact repo and live deployment URLs for each project inside{' '}
-              <code>src/data/portfolioData.js</code> to enable direct Live Demo buttons.
-            </span>
-          </p> */}
         </div>
       </div>
     </section>
