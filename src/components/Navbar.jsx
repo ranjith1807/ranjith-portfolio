@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FileText, Menu, Moon, Sun, X } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import { useScrollProgress } from '../hooks/useInView';
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
@@ -13,13 +14,14 @@ const NAV_ITEMS = [
 
 export default function Navbar({ activeSection, scrolled, theme, onToggleTheme, onOpenResume }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const progress = useScrollProgress();
 
   const handleLinkClick = () => setMenuOpen(false);
 
   return (
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="container nav-inner">
-        <a href="#top" className="brand" aria-label="Ranjith V Home">
+        <a href="#top" className="brand" aria-label="Ranjith V Home" onClick={handleLinkClick}>
           <span className="brand-mark">{personalInfo.initials}</span>
           <span>{personalInfo.name}</span>
         </a>
@@ -50,10 +52,10 @@ export default function Navbar({ activeSection, scrolled, theme, onToggleTheme, 
             type="button"
             className="icon-btn"
             onClick={onToggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
           >
-            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+            {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
           </button>
 
           <button
@@ -67,6 +69,12 @@ export default function Navbar({ activeSection, scrolled, theme, onToggleTheme, 
           </button>
         </div>
       </div>
+
+      <div
+        className="scroll-progress"
+        style={{ transform: `scaleX(${progress})` }}
+        aria-hidden="true"
+      />
 
       <nav
         className={`mobile-drawer ${menuOpen ? 'open' : ''}`}
@@ -86,4 +94,3 @@ export default function Navbar({ activeSection, scrolled, theme, onToggleTheme, 
     </header>
   );
 }
-

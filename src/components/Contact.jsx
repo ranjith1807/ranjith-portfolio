@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { Check, Code2, Copy, Github, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
-import { useInView } from '../hooks/useInView';
+import { useInView, useSpotlight } from '../hooks/useInView';
 
 export default function Contact() {
-  const [ref, isVisible] = useInView();
+  const [ref, isVisible] = useInView({ threshold: 0.14 });
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState({ type: '', text: '' });
+  const onMove = useSpotlight();
 
   const handleCopyEmail = async () => {
     try {
@@ -60,17 +61,19 @@ export default function Contact() {
       <div className="container">
         <div ref={ref} className={`reveal ${isVisible ? 'is-visible' : ''}`}>
           <div className="section-header">
-            <span className="section-eyebrow">Contact</span>
-            <h2 className="section-title">Let&apos;s build something together</h2>
+            <span className="section-eyebrow">06 · Contact</span>
+            <h2 className="section-title">
+              Let&apos;s build something <em>remarkable</em>
+            </h2>
             <p className="section-desc">
-              Open to Full Stack Developer, React.js, Node.js, and Generative AI engineering opportunities. Feel free to reach out directly.
+              Available for Full Stack Developer roles, freelance web applications, React.js/Node.js consulting, and Generative AI integrations.
             </p>
           </div>
 
-          <div className="contact-grid">
-            <div>
+          <div className={`contact-grid reveal-stagger ${isVisible ? 'is-visible' : ''}`}>
+            <div style={{ '--i': 0 }}>
               <div className="contact-cards">
-                <div className="contact-info-card">
+                <div className="contact-info-card spotlight-card" onMouseMove={onMove}>
                   <div className="contact-info-left">
                     <div className="fact-icon">
                       <Mail size={16} />
@@ -93,7 +96,7 @@ export default function Contact() {
                   </button>
                 </div>
 
-                <div className="contact-info-card">
+                <div className="contact-info-card spotlight-card" onMouseMove={onMove}>
                   <div className="contact-info-left">
                     <div className="fact-icon">
                       <Phone size={16} />
@@ -107,7 +110,7 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="contact-info-card">
+                <div className="contact-info-card spotlight-card" onMouseMove={onMove}>
                   <div className="contact-info-left">
                     <div className="fact-icon">
                       <MapPin size={16} />
@@ -151,7 +154,13 @@ export default function Contact() {
               </div>
             </div>
 
-            <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            <form
+              className="contact-form spotlight-card"
+              style={{ '--i': 1 }}
+              onMouseMove={onMove}
+              onSubmit={handleSubmit}
+              noValidate
+            >
               <div className="form-row">
                 <div className="field">
                   <label htmlFor="name">Your Name</label>
@@ -185,7 +194,7 @@ export default function Contact() {
                   id="subject"
                   name="subject"
                   type="text"
-                  placeholder="Full Stack Developer Opportunity"
+                  placeholder="Full Stack Developer / Freelance Project"
                   value={form.subject}
                   onChange={handleChange}
                 />
@@ -196,7 +205,7 @@ export default function Contact() {
                 <textarea
                   id="message"
                   name="message"
-                  placeholder="Tell me about the role or project..."
+                  placeholder="Tell me about the role, timeline, or project scope..."
                   value={form.message}
                   onChange={handleChange}
                   required
@@ -226,4 +235,3 @@ export default function Contact() {
     </section>
   );
 }
-

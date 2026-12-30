@@ -1,26 +1,29 @@
 import { Award, GraduationCap } from 'lucide-react';
 import { certifications, education } from '../data/portfolioData';
-import { useInView } from '../hooks/useInView';
+import { useInView, useSpotlight } from '../hooks/useInView';
 
 export default function Background() {
-  const [ref, isVisible] = useInView();
+  const [ref, isVisible] = useInView({ threshold: 0.14 });
+  const onMove = useSpotlight();
 
   return (
     <section id="background" className="section">
       <div className="container">
         <div ref={ref} className={`reveal ${isVisible ? 'is-visible' : ''}`}>
           <div className="section-header">
-            <span className="section-eyebrow">Background</span>
-            <h2 className="section-title">Education &amp; Certifications</h2>
+            <span className="section-eyebrow">05 · Credentials</span>
+            <h2 className="section-title">
+              Education &amp; <em>certifications</em>
+            </h2>
             <p className="section-desc">
-              Strong Computer Science foundation paired with continuous learning in Generative AI, cloud infrastructure, and Linux systems.
+              Strong Computer Science foundation complemented by intensive full-stack training, Anthropic AI coursework, AWS cloud essentials, and Linux fundamentals.
             </p>
           </div>
 
-          <div className="background-grid">
-            <div className="panel-card">
+          <div className={`background-grid reveal-stagger ${isVisible ? 'is-visible' : ''}`}>
+            <div className="panel-card spotlight-card" style={{ '--i': 0 }} onMouseMove={onMove}>
               <h3 className="panel-heading">
-                <GraduationCap size={20} />
+                <GraduationCap size={21} />
                 <span>Education</span>
               </h3>
 
@@ -38,9 +41,9 @@ export default function Background() {
               </div>
             </div>
 
-            <div className="panel-card">
+            <div className="panel-card spotlight-card" style={{ '--i': 1 }} onMouseMove={onMove}>
               <h3 className="panel-heading">
-                <Award size={20} />
+                <Award size={21} />
                 <span>Certifications</span>
               </h3>
 
@@ -62,4 +65,3 @@ export default function Background() {
     </section>
   );
 }
-

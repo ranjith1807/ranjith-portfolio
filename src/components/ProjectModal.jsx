@@ -40,7 +40,7 @@ export default function ProjectModal({ project, onClose }) {
 
         <div className="modal-section">
           <h4>Overview</h4>
-          <p className="about-text">{project.summary}</p>
+          <p className="resume-summary-text">{project.summary}</p>
         </div>
 
         <div className="modal-section">
@@ -72,28 +72,28 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         </div>
 
-        <div className="project-actions" style={{ borderTop: '1px solid var(--border)' }}>
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-primary btn-sm"
-          >
-            <Github size={15} />
-            <span>Open GitHub</span>
-          </a>
-
+        <div className="project-actions">
           {project.liveUrl ? (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn btn-secondary btn-sm"
+              className="btn btn-primary btn-sm"
             >
-              <span>Live Demo</span>
+              <span>Open Live Demo</span>
               <ArrowUpRight size={15} />
             </a>
           ) : null}
+
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-secondary btn-sm"
+          >
+            <Github size={15} />
+            <span>Open GitHub</span>
+          </a>
 
           <button type="button" className="btn btn-ghost btn-sm" onClick={onClose}>
             Close
@@ -103,4 +103,3 @@ export default function ProjectModal({ project, onClose }) {
     </div>
   );
 }
-

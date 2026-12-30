@@ -10,64 +10,108 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import ResumeModal from './components/ResumeModal';
+import AmbientCanvas from './components/AmbientCanvas';
 
 const SECTION_IDS = ['about', 'experience', 'projects', 'skills', 'background', 'contact'];
+const FLOATING_SHAPES = Array.from({ length: 14 }, (_, i) => i);
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('portfolio-theme') || 'dark';
+      return localStorage.getItem('portfolio-theme-v2') || 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('about');
+  const [activeSection, setActiveSection] = useState('');
   const [selectedProject, setSelectedProject] = useState(null);
   const [resumeOpen, setResumeOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     try {
-      localStorage.setItem('portfolio-theme', theme);
+      localStorage.setItem('portfolio-theme-v2', theme);
     } catch {
       // ignore storage errors
     }
   }, [theme]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    let rafId = null;
 
-  useEffect(() => {
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
-    if (!elements.length || typeof IntersectionObserver === 'undefined') return;
+    const updateScrollState = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveSection(visible[0].target.id);
+      const probe = y + window.innerHeight * 0.34;
+      let current = '';
+
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (probe >= el.offsetTop) {
+          current = id;
         }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
-    );
+      }
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      const nearBottom =
+        window.innerHeight + y >= document.documentElement.scrollHeight - 60;
+      if (nearBottom) {
+        current = 'contact';
+      }
+
+      setActiveSection(current);
+      rafId = null;
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateScrollState);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateScrollState();
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  const toggleTheme = () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
 
   return (
     <div className="page-shell">
-      <div className="bg-grid" aria-hidden="true" />
-      <div className="bg-glow" aria-hidden="true" />
+      <div className="ambient-backdrop" aria-hidden="true">
+        <div className="ambient-aurora" />
+        <div className="ambient-grid" />
+        <div className="ambient-dots" />
+
+        <div className="ambient-orb orb-1" />
+        <div className="ambient-orb orb-2" />
+        <div className="ambient-orb orb-3" />
+        <div className="ambient-orb orb-4" />
+
+        <div className="ambient-ring ring-1" />
+        <div className="ambient-ring ring-2" />
+
+        <div className="ambient-beam beam-h beam-h-1" />
+        <div className="ambient-beam beam-h beam-h-2" />
+        <div className="ambient-beam beam-v beam-v-1" />
+        <div className="ambient-beam beam-v beam-v-2" />
+
+        <div className="ambient-shapes">
+          {FLOATING_SHAPES.map((i) => (
+            <span key={i} className={`ambient-shape shape-${i + 1}`} />
+          ))}
+        </div>
+
+        <AmbientCanvas theme={theme} />
+      </div>
 
       <Navbar
         activeSection={activeSection}
@@ -97,4 +141,3 @@ export default function App() {
     </div>
   );
 }
-

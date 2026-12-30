@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-inner">
         <p>
-          © {year} {personalInfo.name}. Built with React.js &amp; Vite.
+          © {year} <span className="footer-brand">{personalInfo.name}</span> · Freelancer &amp; Full Stack Developer
         </p>
 
         <div className="footer-links">
@@ -21,8 +21,8 @@ export default function Footer() {
           <a href={personalInfo.socials.leetcode} target="_blank" rel="noreferrer">
             LeetCode
           </a>
-          <a href="#top" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            <span>Top</span>
+          <a href="#top">
+            <span>Back to top</span>
             <ArrowUp size={13} />
           </a>
         </div>
@@ -30,4 +30,3 @@ export default function Footer() {
     </footer>
   );
 }
-

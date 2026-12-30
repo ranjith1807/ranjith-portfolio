@@ -42,8 +42,8 @@ export default function ResumeModal({ isOpen, onClose }) {
             <h3 id="resume-modal-title" className="project-title" style={{ marginBottom: 4 }}>
               {personalInfo.name}
             </h3>
-            <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-              {personalInfo.role} | {personalInfo.tagline}
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
+              {personalInfo.tagline}
             </p>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 4 }}>
               {personalInfo.location} · {personalInfo.email} · {personalInfo.phone}
@@ -67,14 +67,14 @@ export default function ResumeModal({ isOpen, onClose }) {
         <div className="resume-sheet">
           <div className="resume-block">
             <h5>Professional Summary</h5>
-            <p style={{ color: 'var(--text-secondary)' }}>{personalInfo.summary}</p>
+            <p className="resume-summary-text">{personalInfo.summary}</p>
           </div>
 
           <div className="resume-block">
             <h5>Technical Skills</h5>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               {skillCategories.map((cat) => (
-                <p key={cat.id} style={{ color: 'var(--text-secondary)' }}>
+                <p key={cat.id} className="resume-summary-text">
                   <strong style={{ color: 'var(--text)' }}>{cat.title}:</strong>{' '}
                   {cat.skills.join(', ')}
                 </p>
@@ -87,13 +87,11 @@ export default function ResumeModal({ isOpen, onClose }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               {experiences.map((exp) => (
                 <div key={exp.id}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
+                  <div className="resume-row-head">
                     <strong>
                       {exp.role} — {exp.company}
                     </strong>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                      {exp.period}
-                    </span>
+                    <span className="resume-period">{exp.period}</span>
                   </div>
                   <ul className="bullet-list" style={{ marginTop: 6, marginBottom: 0 }}>
                     {exp.highlights.map((h) => (
@@ -110,9 +108,24 @@ export default function ResumeModal({ isOpen, onClose }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               {projects.map((proj) => (
                 <div key={proj.id}>
-                  <strong>
-                    {proj.title} ({proj.stack.slice(0, 5).join(', ')})
-                  </strong>
+                  <div className="resume-row-head">
+                    <strong>
+                      {proj.title}{' '}
+                      <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>
+                        ({proj.stack.slice(0, 6).join(', ')})
+                      </span>
+                    </strong>
+                    <span className="resume-links">
+                      <a href={proj.githubUrl} target="_blank" rel="noreferrer">
+                        GitHub
+                      </a>
+                      {proj.liveUrl && (
+                        <a href={proj.liveUrl} target="_blank" rel="noreferrer">
+                          Live Demo
+                        </a>
+                      )}
+                    </span>
+                  </div>
                   <ul className="bullet-list" style={{ marginTop: 6, marginBottom: 0 }}>
                     {proj.bullets.map((b) => (
                       <li key={b}>{b}</li>
@@ -127,14 +140,12 @@ export default function ResumeModal({ isOpen, onClose }) {
             <h5>Education</h5>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {education.map((edu) => (
-                <div key={edu.id} style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
+                <div key={edu.id} className="resume-row-head">
                   <div>
                     <strong>{edu.institution}</strong> — {edu.program}
                     {edu.highlight ? ` (${edu.highlight})` : ''}
                   </div>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                    {edu.period}
-                  </span>
+                  <span className="resume-period">{edu.period}</span>
                 </div>
               ))}
             </div>
@@ -145,7 +156,7 @@ export default function ResumeModal({ isOpen, onClose }) {
             <ul className="bullet-list" style={{ marginBottom: 0 }}>
               {certifications.map((cert) => (
                 <li key={cert.id}>
-                  {cert.title} — {cert.issuer}
+                  <strong>{cert.title}</strong> — {cert.issuer}
                 </li>
               ))}
             </ul>
@@ -155,4 +166,3 @@ export default function ResumeModal({ isOpen, onClose }) {
     </div>
   );
 }
-
